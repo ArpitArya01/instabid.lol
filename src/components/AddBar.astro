@@ -1,0 +1,76 @@
+---
+---
+
+<div class="add-bar">
+  <span class="at">@</span>
+  <input id="handleInput" placeholder="yourhandle" autocomplete="off" />
+  <button id="addBtn">Add to leaderboard</button>
+</div>
+
+<style>
+  .add-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--card);
+    border-radius: 999px;
+    padding: 6px 6px 6px 18px;
+    box-shadow: 0 10px 30px -14px rgba(20, 20, 20, 0.18), 0 1px 3px rgba(20, 20, 20, 0.05);
+    max-width: 520px;
+    margin: 0 auto;
+  }
+  .add-bar .at {
+    color: var(--text-dimmer);
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .add-bar input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 0.95rem;
+    padding: 12px 4px;
+    min-width: 0;
+  }
+  .add-bar input::placeholder {
+    color: var(--text-dimmer);
+  }
+  .add-bar button {
+    flex: none;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.86rem;
+    padding: 12px 18px;
+    white-space: nowrap;
+    transition: filter 0.15s ease;
+  }
+  .add-bar button:hover {
+    filter: brightness(1.08);
+  }
+  @media (max-width: 480px) {
+    .add-bar {
+      padding: 6px;
+      border-radius: 20px;
+      flex-wrap: wrap;
+    }
+    .add-bar input {
+      width: 100%;
+      order: 1;
+      padding: 8px 10px;
+    }
+    .add-bar .at {
+      order: 1;
+    }
+    .add-bar button {
+      order: 2;
+      width: 100%;
+      margin-top: 2px;
+    }
+  }
+</style>

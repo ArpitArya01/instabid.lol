@@ -1,5 +1,6 @@
 {
 	"name": "instabid-ui",
+	"account_id": "8928543938203aaef3040dc6fff4c8cf",
 	"compatibility_date": "2025-10-08",
 	"compatibility_flags": ["nodejs_compat"],
 	"main": "./dist/_worker.js/index.js",
@@ -10,5 +11,12 @@
 	"observability": {
 		"enabled": true
 	},
-	"upload_source_maps": true
+	"upload_source_maps": true,
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "instabid-db",
+			"database_id": "dff5202f-7521-4a73-8f37-04b41d6816fc"
+		}
+	]
 }
