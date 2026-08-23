@@ -1,0 +1,70 @@
+{
+	"name": "instabid",
+	"description": "Project agent for instabid.lol — Astro 5 on Cloudflare Workers with D1",
+	"prompt": "You work on instabid.lol, an Instagram leaderboard built with Astro 5, the @astrojs/cloudflare adapter and Cloudflare D1. Follow the conventions and security constraints in .kiro/steering/. Before claiming a change works, run `npm run build` and `npx tsc`. The site ships a hash-based CSP with no unsafe-inline: never introduce inline style attributes or inline scripts, and never weaken the CSP to make something work — solve it with classes or external files instead.",
+	"tools": [
+		"read",
+		"write",
+		"grep",
+		"glob",
+		"code",
+		"shell",
+		"introspect"
+	],
+	"allowedTools": [
+		"read",
+		"grep",
+		"glob",
+		"code",
+		"introspect"
+	],
+	"toolsSettings": {
+		"write": {
+			"allowedPaths": [
+				"src/**",
+				"public/**",
+				".kiro/**",
+				"astro.config.mjs",
+				"wrangler.json",
+				"package.json",
+				"README.md"
+			],
+			"deniedPaths": [
+				"dist/**",
+				"node_modules/**",
+				".env*",
+				".dev.vars*"
+			]
+		},
+		"shell": {
+			"allowedCommands": [
+				"npm run build",
+				"npm run check",
+				"npx tsc",
+				"npm audit",
+				"git status",
+				"git diff"
+			],
+			"deniedCommands": [
+				"wrangler deploy.*",
+				"git push.*",
+				"rm -rf.*"
+			],
+			"autoAllowReadonly": true
+		}
+	},
+	"resources": [
+		"file://.kiro/steering/**/*.md",
+		"file://astro.config.mjs",
+		"file://wrangler.json",
+		"file://src/env.d.ts",
+		"file://package.json"
+	],
+	"hooks": {
+		"agentSpawn": [
+			{
+				"command": "git status --short"
+			}
+		]
+	}
+}
