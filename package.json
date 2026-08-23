@@ -1,6 +1,6 @@
 {
 	"name": "instabid-ui",
-	"description": "Build a personal website, blog, or portfolio with Astro.",
+	"description": "The Instagram Leaderboard. Add your username, see where you land, outbid whoever's above you.",
 	"cloudflare": {
 		"label": "Astro Framework Starter",
 		"products": [
