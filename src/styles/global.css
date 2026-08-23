@@ -113,9 +113,69 @@ code {
 pre {
 	padding: 1.5em;
 	border-radius: 8px;
+	background-color: #24292e;
+	color: #e1e4e8;
+	overflow-x: auto;
 }
 pre > code {
 	all: unset;
+}
+
+/* Prism token colours (github-dark palette). Class-based so no inline
+   style attributes are emitted, which keeps the CSP free of 'unsafe-inline'. */
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+	color: #6a737d;
+}
+.token.punctuation {
+	color: #e1e4e8;
+}
+.token.property,
+.token.tag,
+.token.symbol,
+.token.deleted {
+	color: #85e89d;
+}
+.token.boolean,
+.token.number,
+.token.constant {
+	color: #79b8ff;
+}
+.token.selector,
+.token.attr-value,
+.token.string,
+.token.char,
+.token.builtin,
+.token.inserted {
+	color: #9ecbff;
+}
+.token.operator,
+.token.entity,
+.token.url {
+	color: #f97583;
+}
+.token.atrule,
+.token.keyword {
+	color: #f97583;
+}
+.token.function,
+.token.class-name {
+	color: #b392f0;
+}
+.token.attr-name,
+.token.regex,
+.token.important,
+.token.variable {
+	color: #ffab70;
+}
+.token.important,
+.token.bold {
+	font-weight: bold;
+}
+.token.italic {
+	font-style: italic;
 }
 blockquote {
 	border-left: 4px solid var(--accent);

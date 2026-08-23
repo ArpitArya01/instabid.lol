@@ -66,6 +66,15 @@
   font-size: 0.78rem;
 }
 
+/* Avatar gradients as classes, so no inline style attribute is needed
+   (keeps the Content-Security-Policy free of 'unsafe-inline'). */
+.row-icon.pal0 { background: linear-gradient(135deg, #feda75, #d62976); }
+.row-icon.pal1 { background: linear-gradient(135deg, #4f5bd5, #962fbf); }
+.row-icon.pal2 { background: linear-gradient(135deg, #16a34a, #4ade80); }
+.row-icon.pal3 { background: linear-gradient(135deg, #fa7e1e, #f43f5e); }
+.row-icon.pal4 { background: linear-gradient(135deg, #0ea5e9, #6366f1); }
+.row-icon.pal5 { background: linear-gradient(135deg, #8c8c96, #454554); }
+
 .row-body {
   flex: 1;
   min-width: 0;

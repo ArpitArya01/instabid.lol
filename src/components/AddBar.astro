@@ -2,12 +2,24 @@
 ---
 
 <div class="add-bar">
-  <span class="at">@</span>
-  <input id="handleInput" placeholder="yourhandle" autocomplete="off" />
+  <span class="at" aria-hidden="true">@</span>
+  <label class="sr-only" for="handleInput">Instagram username</label>
+  <input id="handleInput" name="handle" placeholder="yourhandle" autocomplete="off" />
   <button id="addBtn">Add to leaderboard</button>
 </div>
 
 <style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
   .add-bar {
     display: flex;
     align-items: center;

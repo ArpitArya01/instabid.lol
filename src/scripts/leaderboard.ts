@@ -3,7 +3,17 @@
  * Renders the board, handles add-to-board, and theme toggle.
  */
 
-const seed = [
+interface Bid {
+  /** Instagram handle, including the leading "@". */
+  n: string;
+  name: string;
+  v: boolean;
+  price: number;
+  followers: string;
+  _new?: boolean;
+}
+
+const seed: Bid[] = [
   { n: "@orynth.builds", name: "Orynth", v: true, price: 12716, followers: "4.2M" },
   { n: "@crowdreply.io", name: "CrowdReply", v: false, price: 12711, followers: "1.8M" },
   { n: "@outrank.so", name: "Outrank", v: false, price: 12664, followers: "980K" },
@@ -16,25 +26,20 @@ const seed = [
   { n: "@evomarketing.co", name: "Evo Marketing", v: false, price: 1250, followers: "57K" },
 ];
 
-const iconPalette = [
-  "linear-gradient(135deg,#feda75,#d62976)",
-  "linear-gradient(135deg,#4f5bd5,#962fbf)",
-  "linear-gradient(135deg,#16a34a,#4ade80)",
-  "linear-gradient(135deg,#fa7e1e,#f43f5e)",
-  "linear-gradient(135deg,#0ea5e9,#6366f1)",
-  "linear-gradient(135deg,#8c8c96,#454554)",
-];
+const PALETTE_COUNT = 6;
 
-function iconColor(handle: string): string {
+/** Deterministically pick one of the CSS avatar palette classes for a handle. */
+function iconClass(handle: string): string {
   let h = 0;
   for (let i = 0; i < handle.length; i++) {
     h = ((h * 31) + handle.charCodeAt(i)) >>> 0;
   }
-  return iconPalette[h % iconPalette.length];
+  return "pal" + (h % PALETTE_COUNT);
 }
 
 function initials(handle: string): string {
-  return handle.replace("@", "")[0].toUpperCase();
+  const bare = handle.replace("@", "");
+  return bare ? bare[0].toUpperCase() : "?";
 }
 
 function igLink(handle: string): string {
@@ -47,13 +52,13 @@ function render() {
   boardEl.innerHTML = "";
   const sorted = [...seed].sort((a, b) => b.price - a.price);
 
-  sorted.forEach((b: any, i: number) => {
+  sorted.forEach((b, i) => {
     const rank = i + 1;
     const row = document.createElement("div");
     row.className = "row " + (rank <= 3 ? "top" + rank : "plain") + (b._new ? " new-pulse" : "");
     row.innerHTML = `
       <div class="row-rank">${rank <= 2 ? "#" + rank : rank}</div>
-      <a class="row-icon" href="${igLink(b.n)}" target="_blank" rel="noopener noreferrer nofollow" style="background:${iconColor(b.n)}">${initials(b.n)}</a>
+      <a class="row-icon ${iconClass(b.n)}" href="${igLink(b.n)}" target="_blank" rel="noopener noreferrer nofollow">${initials(b.n)}</a>
       <div class="row-body">
         <div class="row-id">
           <div class="row-name">${b.name || b.n.replace("@", "")}${b.v ? '<span class="verified">✔</span>' : ""}</div>
@@ -75,7 +80,7 @@ function render() {
     }
   });
 
-  seed.forEach((b: any) => delete b._new);
+  seed.forEach((b) => delete b._new);
 }
 
 render();
@@ -86,17 +91,18 @@ const addBtn = document.getElementById("addBtn")!;
 
 addBtn.addEventListener("click", () => {
   const raw = handleInput.value.trim().replace(/^@/, "");
-  if (!raw) { handleInput.focus(); return; }
+  if (!raw) {
+    handleInput.focus();
+    return;
+  }
   const handle = "@" + raw;
 
   const existing = seed.find((b) => b.n.toLowerCase() === handle.toLowerCase());
   if (existing) {
     existing.price += 5;
-    (existing as any)._new = true;
+    existing._new = true;
   } else {
-    seed.push({
-      n: handle, name: raw, v: false, price: 5, followers: "—", _new: true
-    } as any);
+    seed.push({ n: handle, name: raw, v: false, price: 5, followers: "—", _new: true });
   }
   handleInput.value = "";
   render();
